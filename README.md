@@ -215,20 +215,26 @@ decreased by 0.08 ns and remained positive.
 
 <img width="2160" height="900" alt="worst_setup_slack" src="https://github.com/user-attachments/assets/e4d314ed-9c1c-47b0-828d-cd6b1618aea3" />
 
+Compares the worst setup slack for the reference and custom runs across all 13 PVT corners. Negative slack indicates a setup violation.
+
 
 #### Worst Hold Slack
 
 <img width="2160" height="900" alt="worst_hold_slack" src="https://github.com/user-attachments/assets/c1d4f4fa-99ef-46a5-b1ef-6e071f09c003" />
 
+Compares the worst hold slack for both runs across all 13 corners. Positive slack means the worst hold check at that corner met timing.
 
 #### Worst Negative Slack (WNS)
 
 <img width="2160" height="900" alt="wns" src="https://github.com/user-attachments/assets/0dbd53c0-9c77-4e22-b1ac-a343bf919bbb" />
+Shows the most negative setup slack at each corner. A value of 0 ns means there are no setup violations.
 
 
 #### Total Negative Slack (TNS)
 
 <img width="2160" height="900" alt="tns" src="https://github.com/user-attachments/assets/b9edce21-537a-48c5-8025-e82ba3a58fa3" />
+
+Shows the sum of negative setup slacks for each corner. Values closer to 0 ns indicate less total setup violation.
 
 
 ## Step 5 — Focus Corner Timing Paths
@@ -259,14 +265,16 @@ The hold path runs directly from `_9423_/Q` to `_10265_/D`. The data arrived at 
 
 ## Code and Scripts
 
-- [Synthesis script](./yosys.ys)
-- [10 ns reference SDC](./reference.sdc)
--  [12.25 ns custom SDC](./custom.sdc)
-- [Reference STA scripts for all 13 corners](./reference_sweep.Kd5eRQ/)
-- [Custom STA scripts for all 13 corners](./custom_sweep.ZLBQ3X/)
-- [Detailed focus-corner report script](focus_corner_details.tcl)
-- [STA plotting script](plot_sta.py)
-  
+| File or folder | Description |
+| --- | --- |
+| [`yosys.ys`](./yosys.ys) | Synthesizes VSDBabySoC using the Sky130 `tt_025C_1v80` library and generates the gate-level netlist. |
+| [`reference.sdc`](./constraints/reference.sdc) | Defines the 10 ns reference clock on `pll/CLK`. |
+| [`custom.sdc`](./custom_sweep.ZLBQ3X/custom.sdc) | Defines the 12.25 ns clock with 0.25 ns setup uncertainty and 0.08 ns hold uncertainty. |
+| [`reference_sweep.Kd5eRQ/`](./reference_sweep.Kd5eRQ/) | Contains the OpenSTA scripts for the reference sweep across 13 PVT corners. |
+| [`custom_sweep.ZLBQ3X/`](./custom_sweep.ZLBQ3X/) | Contains the OpenSTA scripts for the custom sweep across 13 PVT corners. |
+| [`focus_corner_details.tcl`](./focus_corner_details.tcl) | Generates the worst setup and hold path reports for `ss_n40C_1v35` shown in Step 5. |
+| [`plot_sta.py`](./plot_sta.py) | Generates the four comparison plots for worst setup slack, worst hold slack, WNS, and TNS. |
+
 ## Conclusion
 
 The RTL and gate-level simulations matched at 35.40 µs, with `RV_TO_DAC = 0x1B3` and `OUT` displayed as `0`.
