@@ -17,6 +17,10 @@ This project compares the RTL and post-synthesis behavior of VSDBabySoC at
 | Hold uncertainty | 0.08 ns |
 | Focus corner | `ss_n40C_1v35` |
 
+## Hand-Drawn GLS and STA Flow
+
+<img width="1225" height="1280" alt="WhatsApp Image 2026-12-08 at 5 07 12 PM" src="https://github.com/user-attachments/assets/7720ee60-2d03-4502-bfe4-c273ea04eee9" />
+
 ## Step 1 — Pre-Synthesis RTL Simulation
 
 The VSDBabySoC RTL waveform was opened in GTKWave. The marker was placed at **35,400 ns (35.40 µs)** to record the baseline values for comparison with the gate-level simulation.
@@ -121,6 +125,28 @@ of −50.3618 ns and a worst hold slack of +1.3567 ns. WNS was −50.36 ns
 and TNS was −28,150.76 ns. The OpenSTA log also records a warning
 about the library's default operating condition.
 
+### 10 ns Reference STA Results Across All 13 Corners
+
+| PVT corner | Worst setup slack (ns) | Worst hold slack (ns) | WNS (ns) | TNS (ns) |
+|---|---:|---:|---:|---:|
+| `tt_025C_1v80` | −0.0419 | +0.3096 | −0.04 | −4.34 |
+| `ff_100C_1v65` | +0.8536 | +0.2545 | 0.00 | 0.00 |
+| `ff_100C_1v95` | +2.3544 | +0.2007 | 0.00 | 0.00 |
+| `ff_n40C_1v56` | −0.6071 | +0.2978 | −0.61 | −152.92 |
+| `ff_n40C_1v65` | +0.4706 | +0.2609 | 0.00 | 0.00 |
+| `ff_n40C_1v76` | +1.4009 | +0.2296 | 0.00 | 0.00 |
+| `ss_100C_1v40` | −15.8080 | +0.9140 | −15.81 | −10371.43 |
+| `ss_100C_1v60` | −8.5235 | +0.6491 | −8.52 | −4605.19 |
+| `ss_n40C_1v28` | −83.9996 | +1.8393 | −84.00 | −43645.53 |
+| **`ss_n40C_1v35`** | **−50.3618** | **+1.3567** | **−50.36** | **−28150.76** |
+| `ss_n40C_1v40` | −37.1827 | +1.1337 | −37.18 | −21274.06 |
+| `ss_n40C_1v44` | −30.8468 | +0.9987 | −30.85 | −17277.74 |
+| `ss_n40C_1v76` | −6.7292 | +0.5104 | −6.73 | −3480.99 |
+
+**Observation**
+
+At 10 ns, setup timing failed in 9 of the 13 corners, while hold timing passed in all 13. The worst setup slack was −83.9996 ns at `ss_n40C_1v28`. The bold row marks the assigned focus corner used for the Step 3 predictions.
+
 ## Step 3 — Handwritten Prediction
 
 The prediction was made using the 10 ns reference results for
@@ -134,6 +160,12 @@ The prediction was made using the 10 ns reference results for
 
 <img width="1600" height="1472" alt="WhatsApp Image 2026-12-08 at 3 25 57 PM" src="https://github.com/user-attachments/assets/e059fc22-17d6-4820-9ffc-5c983d5e2635" />
 
+## Focus Corner STA Summary
+
+<img width="1132" height="800" alt="image" src="https://github.com/user-attachments/assets/7255041f-4f89-41b9-bde3-64f201e3cc28" />
+
+
+
 ## Step 4 — Custom STA and Prediction Check
 
 The same netlist was analyzed across all 13 corners using a **12.25 ns**
@@ -143,6 +175,12 @@ clock period, **0.25 ns setup uncertainty**, and **0.08 ns hold uncertainty**.
 
 
 <img width="967" height="796" alt="image" src="https://github.com/user-attachments/assets/667ca17f-938e-44dd-8ae4-471fd8738f6b" />
+
+
+
+**Observation**
+
+At `ss_n40C_1v35`, the worst setup slack improved by 2.00 ns to −48.3618 ns and still violated timing. The worst hold slack decreased by 0.08 ns to +1.2767 ns and met timing. Both results matched the handwritten predictions to four decimal places.
 
 
 **Prediction vs. OpenSTA Result**
@@ -157,6 +195,58 @@ clock period, **0.25 ns setup uncertainty**, and **0.08 ns hold uncertainty**.
 Both predictions matched OpenSTA to four decimal places. Setup slack
 improved by 2.00 ns but remained negative at the focus corner. Hold slack
 decreased by 0.08 ns and remained positive.
+
+### Reference vs. Custom STA Across 13 Corners
+
+#### Worst Setup Slack
+
+<img width="2160" height="900" alt="worst_setup_slack" src="https://github.com/user-attachments/assets/e4d314ed-9c1c-47b0-828d-cd6b1618aea3" />
+
+
+#### Worst Hold Slack
+
+<img width="2160" height="900" alt="worst_hold_slack" src="https://github.com/user-attachments/assets/c1d4f4fa-99ef-46a5-b1ef-6e071f09c003" />
+
+
+#### Worst Negative Slack (WNS)
+
+<img width="2160" height="900" alt="wns" src="https://github.com/user-attachments/assets/0dbd53c0-9c77-4e22-b1ac-a343bf919bbb" />
+
+
+#### Total Negative Slack (TNS)
+
+<img width="2160" height="900" alt="tns" src="https://github.com/user-attachments/assets/b9edce21-537a-48c5-8025-e82ba3a58fa3" />
+
+
+## Step 5 — Focus Corner Timing Paths
+
+<img width="955" height="767" alt="image" src="https://github.com/user-attachments/assets/9e4eb9d4-7468-41d7-9c45-b02a14475b75" />
+
+### Hand-Drawn Worst Setup Path
+
+<img width="1248" height="1600" alt="WhatsApp Image 2026-12-08 at 5 16 19 PM" src="https://github.com/user-attachments/assets/77a50081-9e5e-4e71-9a01-d582cd8fbc74" />
+
+
+The setup path starts at flip-flop `_10277_`, passes through four combinational cells, and ends at flip-flop `_10321_`. The data arrived at **58.1580 ns**, after the required time of **9.7963 ns**, giving a setup slack of **−48.3618 ns**. The largest incremental delay was **23.8429 ns** at `_6259_/Y`.
+
+### Hand-Drawn Worst Hold Path
+
+<img width="1472" height="981" alt="WhatsApp Image 2026-12-08 at 5 22 32 PM" src="https://github.com/user-attachments/assets/c89c355c-b58e-4b16-8344-076af5d7492c" />
+
+The hold path runs directly from `_9423_/Q` to `_10265_/D`. The data arrived at **1.0876 ns**, after the hold requirement of **−0.1891 ns**. The positive hold slack of **+1.2767 ns** means the path met the hold check.
+
+
+## Step 6 — Think and Answer
+
+<img width="1467" height="1446" alt="WhatsApp Image 2026-12-08 at 5 30 49 PM" src="https://github.com/user-attachments/assets/f73ea793-36fc-46bc-a0d1-2f5a4bf38291" />
+
+
+## Conclusion
+
+The RTL and gate-level simulations matched at 35.40 µs, with `RV_TO_DAC = 0x1B3` and `OUT` displayed as `0`.
+OpenSTA compared the same netlist across 13 corners using the 10 ns reference and 12.25 ns custom constraints.
+At `ss_n40C_1v35`, the longer period and setup uncertainty gave a net setup improvement of 2.00 ns, but setup still violated timing at −48.3618 ns.
+Hold uncertainty reduced hold slack by 0.08 ns to +1.2767 ns, so hold timing passed. Both results matched the handwritten predictions.
 
 
 
