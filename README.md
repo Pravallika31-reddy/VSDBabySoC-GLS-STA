@@ -233,6 +233,10 @@ decreased by 0.08 ns and remained positive.
 
 ## Step 5 — Focus Corner Timing Paths
 
+**OpenSTA Report — Focus Corner `ss_n40C_1v35`**
+
+This screenshot shows the worst setup and hold timing paths reported by OpenSTA using the custom 12.25 ns clock. The worst setup slack was −48.3618 ns and the worst hold slack was +1.2767 ns. The hand-drawn diagrams below trace both paths from the launch flip-flop to the capture flip-flop.
+
 <img width="955" height="767" alt="image" src="https://github.com/user-attachments/assets/9e4eb9d4-7468-41d7-9c45-b02a14475b75" />
 
 ### Hand-Drawn Worst Setup Path
