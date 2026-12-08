@@ -240,7 +240,16 @@ The hold path runs directly from `_9423_/Q` to `_10265_/D`. The data arrived at 
 
 <img width="1467" height="1446" alt="WhatsApp Image 2026-12-08 at 5 30 49 PM" src="https://github.com/user-attachments/assets/f73ea793-36fc-46bc-a0d1-2f5a4bf38291" />
 
+## Code and Scripts
 
+- [Yosys synthesis script](src/script/yosys.ys)
+- [10 ns reference SDC](constraints/reference.sdc)
+- [12.25 ns custom SDC](custom_sweep.ZLBQ3X/custom.sdc)
+- [Reference STA scripts for all 13 corners](reference_sweep.Kd5eRQ/)
+- [Custom STA scripts for all 13 corners](custom_sweep.ZLBQ3X/)
+- [Detailed focus-corner report script](focus_corner_details.tcl)
+- [STA plotting script](plot_sta.py)
+  
 ## Conclusion
 
 The RTL and gate-level simulations matched at 35.40 µs, with `RV_TO_DAC = 0x1B3` and `OUT` displayed as `0`.
