@@ -7,20 +7,33 @@ Synthesize VSDBabySoC using Yosys and compare the RTL and gate-level waveforms. 
 This project compares the RTL and post-synthesis behavior of VSDBabySoC at
 35.40 µs and evaluates the synthesized netlist across 13 timing corners.
 
-| Parameter | Assigned value |
-| --- | --- |
-| Synthesis library corner | `tt_025C_1v80` |
-| GLS checkpoint | 35.40 µs |
-| Reference clock period | 10.00 ns |
-| Custom clock period | 12.25 ns |
-| Setup uncertainty | 0.25 ns |
-| Hold uncertainty | 0.08 ns |
-| Focus corner | `ss_n40C_1v35` |
+| Parameter | Assigned Value | Short Description |
+| --- | --- | --- |
+| Synthesis library corner | `tt_025C_1v80` | Sky130 standard-cell library used for Yosys synthesis. |
+| GLS checkpoint | 35.40 µs | Time at which `RV_TO_DAC` and `OUT` are compared in the RTL and gate-level waveforms. |
+| Reference clock period | 10.00 ns | Baseline clock period on `pll/CLK` for the reference STA run. |
+| Custom clock period | 12.25 ns | Clock period on `pll/CLK` for the custom STA run. |
+| Setup uncertainty | 0.25 ns | Timing margin that reduces the time available for data to arrive before the capture edge. |
+| Hold uncertainty | 0.08 ns | Timing margin that increases how long data must remain stable for the hold check. |
+| Focus corner | `ss_n40C_1v35` | Slow-process corner at −40 °C and 1.35 V used for detailed setup and hold analysis. |
 
 ## Hand-Drawn GLS and STA Flow
 
 <img width="1225" height="1280" alt="WhatsApp Image 2026-12-08 at 5 07 12 PM" src="https://github.com/user-attachments/assets/7720ee60-2d03-4502-bfe4-c273ea04eee9" />
 
+### Explanation of the GLS and STA Flow
+
+- **VSDBabySoC RTL** — The original design used for RTL simulation and synthesis.
+- **RTL Simulation** — Runs the RTL with the testbench to generate the pre-synthesis waveform.
+- **Yosys Synthesis** — Maps the RTL to Sky130 standard cells using the `tt_025C_1v80` library.
+- **Gate-Level Netlist** — Contains the mapped cells and their connections. It is used for gate-level simulation and STA.
+- **Gate-Level Simulation** — Runs the synthesized netlist with the testbench to generate the post-synthesis waveform.
+- **GTKWave Comparison at 35.40 µs** — Compares `RV_TO_DAC[9:0]` and `OUT` in the RTL and gate-level waveforms at the assigned checkpoint.
+- **OpenSTA Across 13 PVT Corners** — Checks setup and hold timing across 13 process, voltage, and temperature combinations.
+- **Reference STA (10 ns)** — Uses a 10 ns clock on `pll/CLK` with no clock uncertainty.
+- **Custom STA (12.25 ns)** — Uses a 12.25 ns clock on `pll/CLK` with 0.25 ns setup uncertainty and 0.08 ns hold uncertainty.
+- **Timing Results Comparison** — Compares worst setup slack, worst hold slack, worst negative slack (WNS), and total negative slack (TNS) between the reference and custom runs across all 13 corners.
+  
 ## Step 1 — Pre-Synthesis RTL Simulation
 
 The VSDBabySoC RTL waveform was opened in GTKWave. The marker was placed at **35,400 ns (35.40 µs)** to record the baseline values for comparison with the gate-level simulation.
@@ -50,7 +63,7 @@ mkdir -p output/synth
 
 Yosys generated the 741 KB gate-level netlist at `output/synth/vsdbabysoc.synth.v`. This netlist is used for gate-level simulation and both STA runs.
 
-[Synthesis script](src/script/yosys.ys)
+[Synthesis script](./yosys.ys)
 
  
 ### Post-Synthesis Gate-Level Simulation
@@ -242,11 +255,11 @@ The hold path runs directly from `_9423_/Q` to `_10265_/D`. The data arrived at 
 
 ## Code and Scripts
 
-- [Yosys synthesis script](src/script/yosys.ys)
-- [10 ns reference SDC](constraints/reference.sdc)
-- [12.25 ns custom SDC](custom_sweep.ZLBQ3X/custom.sdc)
-- [Reference STA scripts for all 13 corners](reference_sweep.Kd5eRQ/)
-- [Custom STA scripts for all 13 corners](custom_sweep.ZLBQ3X/)
+- [Synthesis script](./yosys.ys)
+- [10 ns reference SDC](./reference.sdc)
+-  [12.25 ns custom SDC](./custom.sdc)
+- [Reference STA scripts for all 13 corners](./reference_sweep.Kd5eRQ/)
+- [Custom STA scripts for all 13 corners](./custom_sweep.ZLBQ3X/)
 - [Detailed focus-corner report script](focus_corner_details.tcl)
 - [STA plotting script](plot_sta.py)
   
