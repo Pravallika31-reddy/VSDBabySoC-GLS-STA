@@ -334,36 +334,77 @@ the original setup slack, WNS and TNS.
 | [Fanout Report](codes/verify_fanout.log) | Fanout and delay verification |
 | [Reference Re-run](codes/reference_verify.log) | Live verification results |
 | [Plot Script](codes/plot_sta.py) | Generates STA graphs |
+
 ## How to Reproduce the STA Results
-
-### Reference STA
-
-```bash
-cd STA_Results
-sta reference_sweep.Kd5eRQ/ss_n40C_1v35.tcl
-```
-
-### Custom STA
-
-```bash
-sta custom_sweep.ZLBQ3X/ss_n40C_1v35.tcl
-```
-
-### Critical Cell and Fanout Verification
-
-```bash
-sta verification/verify_fanout.tcl
-```
 
 ### Requirements
 
 - OpenSTA 2.0.17
 - SKY130 standard-cell timing libraries
-- Update the absolute SKY130 Liberty file paths in the TCL
-  scripts according to the local installation.
+- Synthesized STA netlist
+- Reference and custom SDC files
 
-The reference and custom simulations use the same STA
-netlist with different timing constraints.
+### Step 1 — Navigate to the Codes Folder
+
+```bash
+cd codes
+```
+
+### Step 2 — Configure File Paths
+
+Update the SKY130 Liberty library path according to
+the local installation.
+
+Use the following relative paths in the TCL scripts:
+
+```tcl
+read_liberty avsdpll.sta.lib
+read_liberty avsddac.lib
+read_verilog vsdbabysoc.sta.v
+link_design vsdbabysoc
+```
+
+For reference STA:
+
+```tcl
+read_sdc reference.sdc
+```
+
+For custom STA and fanout verification:
+
+```tcl
+read_sdc custom.sdc
+```
+
+### Step 3 — Run Reference STA
+
+```bash
+sta reference_ss_n40C_1v35.tcl
+```
+
+### Step 4 — Run Custom STA
+
+```bash
+sta ss_n40C_1v35.tcl
+```
+
+### Step 5 — Verify Critical Cell Fanout
+
+```bash
+sta verify_fanout.tcl
+```
+
+### Expected Results
+
+| Parameter | Reference | Custom |
+|---|---:|---:|
+| Setup Slack | -50.3618 ns | -48.3618 ns |
+| Hold Slack | +1.3567 ns | +1.2767 ns |
+| WNS | -50.36 ns | -48.36 ns |
+| TNS | -28150.76 ns | -26204.93 ns |
+| Critical Cell | `_6259_` | `_6259_` |
+| Critical Cell Delay | 23.8429 ns | 23.8429 ns |
+| Fanout | 63 | 63 |
 
 ## Conclusion
 
