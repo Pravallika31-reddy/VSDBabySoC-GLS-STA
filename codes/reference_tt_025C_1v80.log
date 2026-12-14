@@ -4,7 +4,6 @@ License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
 This is free software, and you are free to change and redistribute it
 under certain conditions; type `show_copying' for details. 
 This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
-Warning: src/lib/sky130_fd_sc_hd__tt_025C_1v80.lib, line 31 default_operating_condition tt_025C_1v80 not found.
 Startpoint: _10392_ (rising edge-triggered flip-flop clocked by pll_clk)
 Endpoint: _10042_ (rising edge-triggered flip-flop clocked by pll_clk)
 Path Group: pll_clk
@@ -63,3 +62,4 @@ Path Type: min
 
 wns -0.04
 tns -4.34
+Saving command history
