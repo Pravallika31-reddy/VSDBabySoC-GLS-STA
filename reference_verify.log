@@ -1,0 +1,68 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning: /home/Pravallika/eda-src/open_pdks/sources/sky130_fd_sc_hd/timing/sky130_fd_sc_hd__ss_n40C_1v35.lib, line 32 default_operating_condition ss_n40C_1v35 not found.
+Startpoint: _10277_ (rising edge-triggered flip-flop clocked by pll_clk)
+Endpoint: _10321_ (rising edge-triggered flip-flop clocked by pll_clk)
+Path Group: pll_clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock pll_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _10277_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   1.1166    1.1166 v _10277_/Q (sky130_fd_sc_hd__dfxtp_1)
+  15.7429   16.8595 ^ _4607_/Y (sky130_fd_sc_hd__nor4_1)
+   7.3409   24.2004 v _4821_/Y (sky130_fd_sc_hd__a31oi_1)
+  23.8429   48.0432 ^ _6259_/Y (sky130_fd_sc_hd__nor4_1)
+  10.1119   58.1551 v _6286_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.0029   58.1580 v _10321_/D (sky130_fd_sc_hd__dfxtp_1)
+            58.1580   data arrival time
+
+  10.0000   10.0000   clock pll_clk (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 ^ _10321_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -2.2037    7.7963   library setup time
+             7.7963   data required time
+-------------------------------------------------------------
+             7.7963   data required time
+           -58.1580   data arrival time
+-------------------------------------------------------------
+           -50.3618   slack (VIOLATED)
+
+
+Startpoint: _9423_ (rising edge-triggered flip-flop clocked by pll_clk)
+Endpoint: _10265_ (rising edge-triggered flip-flop clocked by pll_clk)
+Path Group: pll_clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock pll_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _9423_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   1.0848    1.0848 v _9423_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.0029    1.0876 v _10265_/D (sky130_fd_sc_hd__dfxtp_1)
+             1.0876   data arrival time
+
+   0.0000    0.0000   clock pll_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000   clock reconvergence pessimism
+             0.0000 ^ _10265_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.2691   -0.2691   library hold time
+            -0.2691   data required time
+-------------------------------------------------------------
+            -0.2691   data required time
+            -1.0876   data arrival time
+-------------------------------------------------------------
+             1.3567   slack (MET)
+
+
+wns -50.36
+tns -28150.76
+Saving command history

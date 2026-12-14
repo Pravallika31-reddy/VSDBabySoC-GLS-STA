@@ -1,0 +1,66 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning: /home/Pravallika/eda-src/open_pdks/sources/sky130_fd_sc_hd/timing/sky130_fd_sc_hd__ss_100C_1v60.lib, line 32 default_operating_condition ss_100C_1v60 not found.
+Startpoint: _10392_ (rising edge-triggered flip-flop clocked by pll_clk)
+Endpoint: _10233_ (rising edge-triggered flip-flop clocked by pll_clk)
+Path Group: pll_clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock pll_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _10392_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   7.2659    7.2659 ^ _10392_/Q (sky130_fd_sc_hd__dfxtp_1)
+   9.4399   16.7058 v _8062_/Y (sky130_fd_sc_hd__clkinv_1)
+   1.1689   17.8747 ^ _9277_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.2614   18.1361 v _9278_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0034   18.1395 v _10233_/D (sky130_fd_sc_hd__dfxtp_1)
+            18.1395   data arrival time
+
+  10.0000   10.0000   clock pll_clk (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 ^ _10233_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.3840    9.6160   library setup time
+             9.6160   data required time
+-------------------------------------------------------------
+             9.6160   data required time
+           -18.1395   data arrival time
+-------------------------------------------------------------
+            -8.5235   slack (VIOLATED)
+
+
+Startpoint: _9423_ (rising edge-triggered flip-flop clocked by pll_clk)
+Endpoint: _10265_ (rising edge-triggered flip-flop clocked by pll_clk)
+Path Group: pll_clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock pll_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _9423_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.5334    0.5334 v _9423_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.0033    0.5368 v _10265_/D (sky130_fd_sc_hd__dfxtp_1)
+             0.5368   data arrival time
+
+   0.0000    0.0000   clock pll_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000   clock reconvergence pessimism
+             0.0000 ^ _10265_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.1123   -0.1123   library hold time
+            -0.1123   data required time
+-------------------------------------------------------------
+            -0.1123   data required time
+            -0.5368   data arrival time
+-------------------------------------------------------------
+             0.6491   slack (MET)
+
+
+wns -8.52
+tns -4605.19
