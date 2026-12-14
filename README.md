@@ -286,6 +286,29 @@ insertion, gate sizing and logic replication.
 The re-run reproduced the original setup slack
 of −48.3618 ns.
 
+### Live Re-run Verification
+
+The focus corner `ss_n40C_1v35` was re-executed using
+OpenSTA to verify the previously obtained results.
+
+| Parameter | Reference (10 ns) | Custom (12.25 ns) |
+|---|---:|---:|
+| Setup Slack | −50.3618 ns | −48.3618 ns |
+| Hold Slack | +1.3567 ns | +1.2767 ns |
+| WNS | −50.36 ns | −48.36 ns |
+| TNS | −28150.76 ns | −26204.93 ns |
+
+The reference re-run reproduced the original timing
+results. The custom fanout verification reproduced
+the original setup slack, WNS and TNS.
+
+
+<img width="1753" height="1017" alt="image" src="https://github.com/user-attachments/assets/f1538b00-16b5-45fd-9dc8-0f2fa60733dc" />
+
+[Custom Fanout Verification Log](STA_Results/verification/verify_fanout.log)
+
+
+
 
 ## Step 6 — Think and Answer
 
@@ -293,15 +316,51 @@ of −48.3618 ns.
 
 ## Code and Scripts
 
-| File or folder | Description |
-| --- | --- |
-| [`yosys.ys`](./yosys.ys) | Synthesizes VSDBabySoC using the Sky130 `tt_025C_1v80` library and generates the gate-level netlist. |
-| [`reference.sdc`](./constraints/reference.sdc) | Defines the 10 ns reference clock on `pll/CLK`. |
-| [`custom.sdc`](./custom_sweep.ZLBQ3X/custom.sdc) | Defines the 12.25 ns clock with 0.25 ns setup uncertainty and 0.08 ns hold uncertainty. |
-| [`reference_sweep.Kd5eRQ/`](./reference_sweep.Kd5eRQ/) | Contains the OpenSTA scripts for the reference sweep across 13 PVT corners. |
-| [`custom_sweep.ZLBQ3X/`](./custom_sweep.ZLBQ3X/) | Contains the OpenSTA scripts for the custom sweep across 13 PVT corners. |
-| [`focus_corner_details.tcl`](./focus_corner_details.tcl) | Generates the worst setup and hold path reports for `ss_n40C_1v35` shown in Step 5. |
-| [`plot_sta.py`](./plot_sta.py) | Generates the four comparison plots for worst setup slack, worst hold slack, WNS, and TNS. |
+| File / Folder | Description |
+|---|---|
+| [yosys.ys](yosys.ys) | Yosys synthesis script |
+| [Synthesized Netlist](STA_Results/output/synth/vsdbabysoc.synth.v) | Post-synthesis gate-level netlist |
+| [STA Netlist](STA_Results/output/sta/inputs/vsdbabysoc.sta.v) | Netlist used for OpenSTA |
+| [Reference SDC](STA_Results/constraints/reference.sdc) | 10 ns clock constraint |
+| [Custom SDC](STA_Results/custom_sweep.ZLBQ3X/custom.sdc) | 12.25 ns clock with setup and hold uncertainties |
+| [Reference STA](STA_Results/reference_sweep.Kd5eRQ/) | TCL scripts and raw logs for 13 corners |
+| [Custom STA](STA_Results/custom_sweep.ZLBQ3X/) | TCL scripts and raw logs for 13 corners |
+| [Fanout Verification Script](STA_Results/verification/verify_fanout.tcl) | Critical cell fanout analysis |
+| [Fanout Verification Log](STA_Results/verification/verify_fanout.log) | Detailed delay, slew, capacitance and fanout report |
+| [Reference Verification Log](STA_Results/verification/reference_verify.log) | Live reference corner re-run |
+| [Focus Corner Script](focus_corner_details.tcl) | Detailed setup and hold path analysis |
+| [Plot Script](plot_sta.py) | Generates STA comparison graphs |
+
+## How to Reproduce the STA Results
+
+### Reference STA
+
+```bash
+cd STA_Results
+sta reference_sweep.Kd5eRQ/ss_n40C_1v35.tcl
+```
+
+### Custom STA
+
+```bash
+sta custom_sweep.ZLBQ3X/ss_n40C_1v35.tcl
+```
+
+### Critical Cell and Fanout Verification
+
+```bash
+sta verification/verify_fanout.tcl
+```
+
+### Requirements
+
+- OpenSTA 2.0.17
+- SKY130 standard-cell timing libraries
+- Update the absolute SKY130 Liberty file paths in the TCL
+  scripts according to the local installation.
+
+The reference and custom simulations use the same STA
+netlist with different timing constraints.
 
 ## Conclusion
 
