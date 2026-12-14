@@ -11,8 +11,8 @@ def load(path):
         return {row["corner"]: row for row in csv.DictReader(file)}
 
 
-reference = load("reference_sweep.Kd5eRQ/summary.csv")
-custom = load("custom_sweep.ZLBQ3X/summary.csv")
+reference = load(Path(__file__).parent / "reference_summary.csv")
+custom = load(Path(__file__).parent / "summary.csv")
 corners = list(reference)
 out_dir = Path(__file__).parent
 
