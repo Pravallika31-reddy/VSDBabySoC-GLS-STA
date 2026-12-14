@@ -63,7 +63,7 @@ mkdir -p output/synth
 
 Yosys generated the 741 KB gate-level netlist at `output/synth/vsdbabysoc.synth.v`. This netlist is used for gate-level simulation and both STA runs.
 
-[Synthesis script](./yosys.ys)
+[Synthesis script](codes/yosys.ys)
 
  
 ### Post-Synthesis Gate-Level Simulation
@@ -305,7 +305,7 @@ the original setup slack, WNS and TNS.
 
 <img width="1753" height="1017" alt="image" src="https://github.com/user-attachments/assets/f1538b00-16b5-45fd-9dc8-0f2fa60733dc" />
 
-[Custom Fanout Verification Log](STA_Results/verification/verify_fanout.log)
+[Custom Fanout Verification Log](codes/verify_fanout.log)
 
 
 
