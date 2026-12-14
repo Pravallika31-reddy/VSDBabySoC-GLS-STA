@@ -22,17 +22,18 @@ Path Type: max
    0.0034   10.4112 v _10233_/D (sky130_fd_sc_hd__dfxtp_1)
             10.4112   data arrival time
 
-  10.0000   10.0000   clock pll_clk (rise edge)
-   0.0000   10.0000   clock network delay (ideal)
-   0.0000   10.0000   clock reconvergence pessimism
-            10.0000 ^ _10233_/CLK (sky130_fd_sc_hd__dfxtp_1)
-  -0.1959    9.8041   library setup time
-             9.8041   data required time
+  12.2500   12.2500   clock pll_clk (rise edge)
+   0.0000   12.2500   clock network delay (ideal)
+  -0.2500   12.0000   clock uncertainty
+   0.0000   12.0000   clock reconvergence pessimism
+            12.0000 ^ _10233_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.1959   11.8041   library setup time
+            11.8041   data required time
 -------------------------------------------------------------
-             9.8041   data required time
+            11.8041   data required time
            -10.4112   data arrival time
 -------------------------------------------------------------
-            -0.6071   slack (VIOLATED)
+             1.3929   slack (MET)
 
 
 Startpoint: _9423_ (rising edge-triggered flip-flop clocked by pll_clk)
@@ -51,16 +52,17 @@ Path Type: min
 
    0.0000    0.0000   clock pll_clk (rise edge)
    0.0000    0.0000   clock network delay (ideal)
-   0.0000    0.0000   clock reconvergence pessimism
-             0.0000 ^ _10265_/CLK (sky130_fd_sc_hd__dfxtp_1)
-  -0.0302   -0.0302   library hold time
-            -0.0302   data required time
+   0.0800    0.0800   clock uncertainty
+   0.0000    0.0800   clock reconvergence pessimism
+             0.0800 ^ _10265_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.0302    0.0498   library hold time
+             0.0498   data required time
 -------------------------------------------------------------
-            -0.0302   data required time
+             0.0498   data required time
             -0.2677   data arrival time
 -------------------------------------------------------------
-             0.2978   slack (MET)
+             0.2178   slack (MET)
 
 
-wns -0.61
-tns -152.92
+wns 0.00
+tns 0.00

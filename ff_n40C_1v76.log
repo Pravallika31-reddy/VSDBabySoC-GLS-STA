@@ -6,7 +6,7 @@ under certain conditions; type `show_copying' for details.
 This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 Warning: /home/Pravallika/eda-src/open_pdks/sources/sky130_fd_sc_hd/timing/sky130_fd_sc_hd__ff_n40C_1v76.lib, line 31 default_operating_condition ff_n40C_1v76 not found.
 Startpoint: _10392_ (rising edge-triggered flip-flop clocked by pll_clk)
-Endpoint: _9786_ (rising edge-triggered flip-flop clocked by pll_clk)
+Endpoint: _10042_ (rising edge-triggered flip-flop clocked by pll_clk)
 Path Group: pll_clk
 Path Type: max
 
@@ -17,21 +17,22 @@ Path Type: max
    0.0000    0.0000 ^ _10392_/CLK (sky130_fd_sc_hd__dfxtp_1)
    3.8820    3.8820 ^ _10392_/Q (sky130_fd_sc_hd__dfxtp_1)
    4.0940    7.9759 v _8062_/Y (sky130_fd_sc_hd__clkinv_1)
-   0.5425    8.5185 ^ _8128_/Y (sky130_fd_sc_hd__o211ai_1)
-   0.0035    8.5220 ^ _9786_/D (sky130_fd_sc_hd__dfxtp_1)
+   0.5425    8.5185 ^ _8767_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.0035    8.5220 ^ _10042_/D (sky130_fd_sc_hd__dfxtp_1)
              8.5220   data arrival time
 
-  10.0000   10.0000   clock pll_clk (rise edge)
-   0.0000   10.0000   clock network delay (ideal)
-   0.0000   10.0000   clock reconvergence pessimism
-            10.0000 ^ _9786_/CLK (sky130_fd_sc_hd__dfxtp_1)
-  -0.0770    9.9229   library setup time
-             9.9229   data required time
+  12.2500   12.2500   clock pll_clk (rise edge)
+   0.0000   12.2500   clock network delay (ideal)
+  -0.2500   12.0000   clock uncertainty
+   0.0000   12.0000   clock reconvergence pessimism
+            12.0000 ^ _10042_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.0770   11.9229   library setup time
+            11.9229   data required time
 -------------------------------------------------------------
-             9.9229   data required time
+            11.9229   data required time
             -8.5220   data arrival time
 -------------------------------------------------------------
-             1.4009   slack (MET)
+             3.4009   slack (MET)
 
 
 Startpoint: _9423_ (rising edge-triggered flip-flop clocked by pll_clk)
@@ -50,15 +51,16 @@ Path Type: min
 
    0.0000    0.0000   clock pll_clk (rise edge)
    0.0000    0.0000   clock network delay (ideal)
-   0.0000    0.0000   clock reconvergence pessimism
-             0.0000 ^ _10265_/CLK (sky130_fd_sc_hd__dfxtp_1)
-  -0.0223   -0.0223   library hold time
-            -0.0223   data required time
+   0.0800    0.0800   clock uncertainty
+   0.0000    0.0800   clock reconvergence pessimism
+             0.0800 ^ _10265_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.0223    0.0577   library hold time
+             0.0577   data required time
 -------------------------------------------------------------
-            -0.0223   data required time
+             0.0577   data required time
             -0.2073   data arrival time
 -------------------------------------------------------------
-             0.2296   slack (MET)
+             0.1496   slack (MET)
 
 
 wns 0.00

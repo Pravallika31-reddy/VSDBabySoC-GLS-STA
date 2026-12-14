@@ -3,7 +3,7 @@ read_liberty output/sta/inputs/avsdpll.sta.lib
 read_liberty src/lib/avsddac.lib
 read_verilog output/sta/inputs/vsdbabysoc.sta.v
 link_design vsdbabysoc
-read_sdc constraints/reference.sdc
+read_sdc {./custom_sweep.ZLBQ3X/custom.sdc}
 
 report_checks -path_delay max -digits 4
 report_checks -path_delay min -digits 4
