@@ -318,19 +318,22 @@ the original setup slack, WNS and TNS.
 
 | File / Folder | Description |
 |---|---|
-| [yosys.ys](yosys.ys) | Yosys synthesis script |
-| [Synthesized Netlist](STA_Results/output/synth/vsdbabysoc.synth.v) | Post-synthesis gate-level netlist |
-| [STA Netlist](STA_Results/output/sta/inputs/vsdbabysoc.sta.v) | Netlist used for OpenSTA |
-| [Reference SDC](STA_Results/constraints/reference.sdc) | 10 ns clock constraint |
-| [Custom SDC](STA_Results/custom_sweep.ZLBQ3X/custom.sdc) | 12.25 ns clock with setup and hold uncertainties |
-| [Reference STA](STA_Results/reference_sweep.Kd5eRQ/) | TCL scripts and raw logs for 13 corners |
-| [Custom STA](STA_Results/custom_sweep.ZLBQ3X/) | TCL scripts and raw logs for 13 corners |
-| [Fanout Verification Script](STA_Results/verification/verify_fanout.tcl) | Critical cell fanout analysis |
-| [Fanout Verification Log](STA_Results/verification/verify_fanout.log) | Detailed delay, slew, capacitance and fanout report |
-| [Reference Verification Log](STA_Results/verification/reference_verify.log) | Live reference corner re-run |
-| [Focus Corner Script](focus_corner_details.tcl) | Detailed setup and hold path analysis |
-| [Plot Script](plot_sta.py) | Generates STA comparison graphs |
-
+| [All Project Files](codes/) | Complete GLS and STA files |
+| [Yosys Script](codes/yosys.ys) | RTL synthesis script |
+| [Synthesized Netlist](codes/vsdbabysoc.synth.v) | Gate-level netlist |
+| [STA Netlist](codes/vsdbabysoc.sta.v) | Netlist used for timing analysis |
+| [Reference SDC](codes/reference.sdc) | 10 ns clock constraint |
+| [Custom SDC](codes/custom.sdc) | 12.25 ns clock with uncertainties |
+| [Reference Summary](codes/reference_summary.csv) | Reference results across 13 corners |
+| [Custom Summary](codes/summary.csv) | Custom results across 13 corners |
+| [Reference TCL](codes/reference_ss_n40C_1v35.tcl) | Reference focus corner script |
+| [Custom TCL](codes/ss_n40C_1v35.tcl) | Custom focus corner script |
+| [Reference Log](codes/reference_ss_n40C_1v35.log) | Reference timing report |
+| [Custom Log](codes/ss_n40C_1v35.log) | Custom timing report |
+| [Fanout Script](codes/verify_fanout.tcl) | Critical cell analysis |
+| [Fanout Report](codes/verify_fanout.log) | Fanout and delay verification |
+| [Reference Re-run](codes/reference_verify.log) | Live verification results |
+| [Plot Script](codes/plot_sta.py) | Generates STA graphs |
 ## How to Reproduce the STA Results
 
 ### Reference STA
