@@ -258,6 +258,34 @@ The setup path starts at flip-flop `_10277_`, passes through four combinational 
 
 The hold path runs directly from `_9423_/Q` to `_10265_/D`. The data arrived at **1.0876 ns**, after the hold requirement of **−0.1891 ns**. The positive hold slack of **+1.2767 ns** means the path met the hold check.
 
+### Critical Cell and Fanout Analysis
+
+At the focus corner `ss_n40C_1v35`, the worst setup path
+was re-analyzed using OpenSTA with fanout, capacitance,
+slew and net information enabled.
+
+| Cell Instance | Cell Type | Fanout | Delay (ns) |
+|---|---|---:|---:|
+| _4607_ | nor4_1 | 39 | 15.7429 |
+| _4821_ | a31oi_1 | 3 | 7.3409 |
+| _6259_ | nor4_1 | 63 | 23.8429 |
+| _6286_ | o21ai_0 | 1 | 10.1119 |
+
+The cell `_6259_` contributes the highest incremental
+delay of 23.8429 ns, accounting for approximately 41%
+of the total data arrival time.
+
+Its output net `_2498_` drives 63 loads with a
+capacitance of 0.1269 pF. The high fanout increases
+the capacitive load, contributing to the large
+transition time and propagation delay.
+
+Possible optimization techniques include buffer
+insertion, gate sizing and logic replication.
+
+The re-run reproduced the original setup slack
+of −48.3618 ns.
+
 
 ## Step 6 — Think and Answer
 
